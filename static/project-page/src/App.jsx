@@ -47,7 +47,7 @@ export default function App() {
   async function handleSubmit(fields) {
     try {
       if (editing) {
-        await updateDecision(editing.id, fields);
+        await updateDecision(editing.id, fields, projectKey);
       } else {
         await createDecision(fields);
       }
@@ -62,7 +62,7 @@ export default function App() {
   async function handleDelete(d) {
     if (!window.confirm(`Delete the decision "${d.title}"?`)) return;
     try {
-      await deleteDecision(d.id);
+      await deleteDecision(d.id, projectKey);
       await load(projectKey, query);
     } catch (e) {
       setError(`Could not delete the decision: ${e.message}`);
@@ -71,7 +71,7 @@ export default function App() {
 
   async function handleMarkRevisited(d) {
     try {
-      await updateDecision(d.id, { status: 'revisited' });
+      await updateDecision(d.id, { status: 'revisited' }, projectKey);
       await load(projectKey, query);
     } catch (e) {
       setError(`Could not update the decision: ${e.message}`);

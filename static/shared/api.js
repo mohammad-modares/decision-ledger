@@ -9,10 +9,11 @@ export async function getContext() {
 }
 
 export const listDecisions = (args) => invoke('listDecisions', args);
-export const getDecision = (id) => invoke('getDecision', { id });
+export const getDecision = (id, projectKey) => invoke('getDecision', { id, projectKey });
 export const createDecision = (decision) => invoke('createDecision', { decision });
-export const updateDecision = (id, patch) => invoke('updateDecision', { id, patch });
-export const deleteDecision = (id) => invoke('deleteDecision', { id });
+export const updateDecision = (id, patch, projectKey) =>
+  invoke('updateDecision', { id, patch, projectKey });
+export const deleteDecision = (id, projectKey) => invoke('deleteDecision', { id, projectKey });
 export const searchDecisions = (args) => invoke('searchDecisions', args);
 export const listStaleDecisions = (args) => invoke('listStaleDecisions', args);
 export const getMacroConfig = (contentId) => invoke('getMacroConfig', { contentId });

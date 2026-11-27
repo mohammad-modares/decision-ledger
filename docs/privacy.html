@@ -19,19 +19,19 @@
 <p>Decision Ledger is a Forge app for Jira and Confluence that records why a team made a decision, so the reasoning can be found again later. This policy explains what the app stores.</p>
 
 <h2>What the app stores</h2>
-<p>When a user records a decision, the app stores exactly what was entered in the form, in Atlassian Forge Storage (key-value storage) on the Atlassian site where the app is installed:</p>
+<p>When a user records a decision, the app stores exactly what was entered in the form, as a property on the Jira project on the Atlassian site where the app is installed (Jira project properties, accessed through the Jira REST API). The Confluence macro’s own setting — which Jira project its table shows — is stored in Atlassian Forge Storage on the same site.</p>
 <ul>
   <li>Decision title, context, and options considered</li>
   <li>The name typed in the “Decided by” field (free text, usually a person’s name)</li>
   <li>The decision date, status, project key, and linked issue / page keys</li>
 </ul>
-<p>The app does <strong>not</strong> store Atlassian account IDs, email addresses, or passwords. It does <strong>not</strong> send decision data to any external server: all data stays inside Atlassian Forge Storage on the installing site. There is no analytics, tracking, advertising, or third-party data sharing.</p>
+<p>The app does <strong>not</strong> store Atlassian account IDs, email addresses, or passwords. It does <strong>not</strong> send decision data to any external server: all data stays inside Atlassian’s platform on the installing site. There is no analytics, tracking, advertising, or third-party data sharing.</p>
 
 <h2>How the data is used</h2>
 <p>Stored decisions are shown in the app’s Jira issue panel, Confluence macro, and Jira project page, and are read by the app’s Rovo agent to answer questions such as “why did we decide this?” — always citing the recorded decision. The agent does not send data outside Atlassian.</p>
 
 <h2>Retention and deletion</h2>
-<p>Decisions are kept until a user deletes them with the Delete action in the panel, or until the app is uninstalled. Stored data is then handled according to Atlassian’s Forge storage policies.</p>
+<p>Decisions are kept until a user deletes them with the Delete action in the panel, or until the app is uninstalled. Stored data is then handled according to Atlassian’s data policies.</p>
 
 <h2>Changes</h2>
 <p>If this policy changes, the updated version will be published at this address. Questions or deletion requests: <a href="mailto:luckyflopbtt@gmail.com">luckyflopbtt@gmail.com</a>.</p>
