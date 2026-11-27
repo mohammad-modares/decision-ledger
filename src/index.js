@@ -16,6 +16,12 @@
 
 const Resolver = require('@forge/resolver').default;
 const api = require('@forge/api');
+// @forge/api requires product-REST URLs wrapped in the `route` template tag
+// (plain strings are rejected at runtime with "You must create your route
+// using the 'route' export from '@forge/api'"). Found live 27 Nov 2026:
+// v3.0.0 broke every surface because all reads went through requestJira
+// with plain strings.
+const { route } = require('@forge/api');
 // Key-value storage lives in @forge/kvs now (@forge/api 8.x no longer
 // exports `storage`); kvs.get/set/delete match the classic storage API.
 // Only the macro configuration uses it (see above).
@@ -38,7 +44,7 @@ const resolver = new Resolver();
 async function readProjectDecisions(projectKey) {
   const key = (projectKey || '').trim().toUpperCase();
   if (!key) return [];
-  const res = await api.asApp().requestJira(`/rest/api/3/project/${key}/properties/${PROPERTY_KEY}`);
+  const res = await api.asApp().requestJira(route`/rest/api/3/project/${key}/properties/${PROPERTY_KEY}`);
   if (res.status === 404) return []; // no ledger yet for this project
   if (!res.ok) throw new Error(`Could not read decisions for ${key} (Jira ${res.status})`);
   const body = await res.json();
@@ -54,7 +60,7 @@ async function writeProjectDecisions(projectKey, decisions) {
         `Delete or revisit old decisions before recording more.`,
     );
   }
-  const res = await api.asApp().requestJira(`/rest/api/3/project/${key}/properties/${PROPERTY_KEY}`, {
+  const res = await api.asApp().requestJira(route`/rest/api/3/project/${key}/properties/${PROPERTY_KEY}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: payload,
@@ -63,7 +69,7 @@ async function writeProjectDecisions(projectKey, decisions) {
 }
 
 async function listProjectKeys() {
-  const res = await api.asApp().requestJira('/rest/api/3/project/search?maxResults=100');
+  const res = await api.asApp().requestJira(route`/rest/api/3/project/search?maxResults=100`);
   if (!res.ok) throw new Error(`Could not list Jira projects (Jira ${res.status})`);
   const body = await res.json();
   return (body.values || []).map((p) => p.key).filter(Boolean);
@@ -256,7 +262,7 @@ resolver.define('listStaleDecisions', async ({ payload }) => {
       try {
         const res = await api
           .asApp()
-          .requestJira(`/rest/api/3/issue/${issueKey}?fields=status`);
+          .requestJira(route`/rest/api/3/issue/${issueKey}?fields=status`);
         if (res.ok) {
           const issue = await res.json();
           const category = issue.fields && issue.fields.status && issue.fields.status.statusCategory && issue.fields.status.statusCategory.key;
