@@ -1,0 +1,44 @@
+/* Decision Ledger — shared Custom UI styles. Plain CSS, no framework. */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  color: #172b4d;
+  background: #fff;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.dl-app { padding: 12px 16px 20px; max-width: 960px; }
+.dl-app h2 { font-size: 18px; margin: 0 0 4px; }
+.dl-app h3 { font-size: 15px; margin: 20px 0 8px; }
+.dl-sub { color: #5e6c84; margin: 0 0 12px; }
+.dl-empty { color: #5e6c84; font-style: italic; }
+.dl-error { color: #de350b; }
+.dl-table { width: 100%; border-collapse: collapse; }
+.dl-table th, .dl-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #dfe1e6; vertical-align: top; }
+.dl-table th { color: #5e6c84; font-size: 12px; text-transform: uppercase; letter-spacing: 0.02em; }
+.dl-title { font-weight: 600; }
+.dl-context { color: #42526e; margin-top: 2px; }
+.dl-options { color: #5e6c84; font-size: 12px; margin-top: 2px; }
+.dl-row-stale { background: #fff7e6; }
+.dl-badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 12px; font-weight: 600; }
+.dl-badge-active { background: #e3fcef; color: #006644; }
+.dl-badge-stale { background: #fffae6; color: #974f00; }
+.dl-badge-revisited { background: #eae6ff; color: #403294; }
+.dl-actions { white-space: nowrap; }
+.dl-btn { background: #fff; border: 1px solid #dfe1e6; border-radius: 3px; padding: 5px 10px; font-size: 13px; cursor: pointer; color: #172b4d; margin: 2px; }
+.dl-btn:hover { background: #f4f5f7; }
+.dl-btn-primary { background: #0052cc; border-color: #0052cc; color: #fff; }
+.dl-btn-primary:hover { background: #0065ff; }
+.dl-btn-danger { color: #de350b; }
+.dl-btn-small { padding: 3px 8px; font-size: 12px; }
+.dl-form { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; padding: 12px; border: 1px solid #dfe1e6; border-radius: 6px; background: #fafbfc; }
+.dl-form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 13px; }
+.dl-form input, .dl-form textarea { font: inherit; font-weight: 400; padding: 7px 9px; border: 1px solid #dfe1e6; border-radius: 3px; }
+.dl-form input:focus, .dl-form textarea:focus { outline: 2px solid #4c9aff; border-color: #4c9aff; }
+.dl-form-row { display: flex; gap: 12px; }
+.dl-form-row label { flex: 1; }
+.dl-form-actions { display: flex; gap: 8px; }
+.dl-toolbar { display: flex; gap: 8px; align-items: center; margin: 12px 0; flex-wrap: wrap; }
+.dl-toolbar input[type='text'] { font: inherit; padding: 7px 9px; border: 1px solid #dfe1e6; border-radius: 3px; min-width: 220px; }
+.dl-section { border: 1px solid #ffab00; background: #fff7e6; border-radius: 6px; padding: 10px 12px; margin: 12px 0; }
+.dl-loading { color: #5e6c84; padding: 20px; }

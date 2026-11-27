@@ -1,0 +1,93 @@
+modules:
+  jira:issuePanel:
+    - key: decision-ledger-issue-panel
+      resource: issue-panel
+      resolver:
+        function: resolver
+      title: Decision Ledger
+      description: Record and view the decisions behind this issue.
+      icon: resource:issue-panel;icon.svg
+  macro:
+    - key: decision-ledger-macro
+      resource: macro
+      resolver:
+        function: resolver
+      title: Decision Ledger
+      description: Embed a live table of decisions from the Decision Ledger.
+  jira:projectPage:
+    - key: decision-ledger-project-page
+      resource: project-page
+      resolver:
+        function: resolver
+      title: Decision Ledger
+      description: All decisions for this project, with search and stale-decision review.
+  scheduledTrigger:
+    - key: decision-ledger-stale-review
+      function: stale-review
+      interval: week
+  rovo:agent:
+    - key: decision-ledger-agent
+      name: Decision Ledger
+      description: Answers why a decision was made, citing the recorded decision.
+      prompt: |
+        You are Decision Ledger, a Rovo agent for teams that record why decisions were made.
+        When a user asks why something was decided, or about a past decision, use the search-decisions action to find the recorded decision. Always cite it: its title, the date it was decided, who decided it, and the recorded context and options considered.
+        Never invent a decision. If no recorded decision matches, say so plainly and suggest recording one in the Decision Ledger issue panel.
+        Keep answers short and factual.
+      conversationStarters:
+        - Why did we decide to use PostgreSQL?
+        - What decisions did we make in DEMO?
+      actions:
+        - search-decisions
+  action:
+    - key: search-decisions
+      name: Search decisions
+      description: Search the Decision Ledger for recorded decisions matching a query, optionally within one Jira project.
+      function: search-decisions-fn
+      actionVerb: GET
+      inputs:
+        query:
+          title: Search query
+          type: string
+          description: Keywords to search for in decision titles, context, and options considered.
+        projectKey:
+          title: Jira project key
+          type: string
+          description: Optional Jira project key to limit the search to one project.
+      outputs:
+        result:
+          description: The matching decisions as a JSON string, or a JSON object with found false and a message when nothing matches.
+          nullable: false
+          type: string
+      outputContext:
+        entityName: decision
+        outputType: LIST
+        outputDomain: decisions
+  function:
+    - key: resolver
+      handler: index.resolver
+    - key: stale-review
+      handler: index.staleReview
+    - key: search-decisions-fn
+      handler: index.searchDecisionsAction
+resources:
+  - key: issue-panel
+    path: static/issue-panel/build
+  - key: macro
+    path: static/macro/build
+  - key: project-page
+    path: static/project-page/build
+permissions:
+  scopes:
+    - read:jira-work
+    - read:confluence-content.all
+    - storage:app
+  content:
+    styles:
+      - 'unsafe-inline'
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/94d10ad2-98c2-42d5-84a1-6e915d77a197
