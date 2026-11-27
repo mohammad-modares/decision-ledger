@@ -81,6 +81,7 @@ permissions:
   scopes:
     - read:jira-work
     - write:jira-work
+    - manage:jira-project
     - read:confluence-content.all
     - storage:app
   content:
